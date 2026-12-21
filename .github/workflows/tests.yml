@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build guga-subspace-solver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran cmake libopenblas-dev
+          git clone --depth 1 https://github.com/AI-4-Quantum/guga-subspace-solver.git "$RUNNER_TEMP/gss"
+          cmake -S "$RUNNER_TEMP/gss" -B "$RUNNER_TEMP/gss/build" -DCMAKE_BUILD_TYPE=Release -DGSS_NATIVE=OFF
+          cmake --build "$RUNNER_TEMP/gss/build" -j 4
+          echo "OMQ_NECI_GUGA=$RUNNER_TEMP/gss/build/bin/guga_subspace_solver" >> "$GITHUB_ENV"
+      - name: Install omq
+        run: pip install -e ".[qiskit,sqd,test]"
+      - name: Run tests
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: python -m pytest -q tests

@@ -1,0 +1,20 @@
+{
+  "title": "omq: external (quantum) active-space solvers for OpenMolcas",
+  "upload_type": "software",
+  "version": "0.1.0",
+  "creators": [
+    {
+      "name": "Dobrautz, Werner",
+      "orcid": "0000-0001-6479-1874",
+      "affiliation": "Center for Advanced Systems Understanding (CASUS), Helmholtz-Zentrum Dresden-Rossendorf (HZDR)"
+    }
+  ],
+  "description": "Python package that connects the CASSCF implementation of OpenMolcas (module RASSCF) to external active-space solvers through a socket or the file interface of OpenMolcas: spin-adapted and determinant-based quantum-selected configuration interaction with samples from SKQD, SqDRIFT, LUCJ circuits or quantum hardware, VQE, variational imaginary-time evolution and exact solvers. In every macroiteration RASSCF sends the active-space Hamiltonian and receives energies and spin-free 1- and 2-body reduced density matrices.",
+  "license": "Apache-2.0",
+  "keywords": ["CASSCF", "OpenMolcas", "quantum-selected configuration interaction", "sample-based quantum diagonalization", "spin adaptation", "Qiskit"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/AI-4-Quantum/omq", "relation": "isSupplementTo", "scheme": "url"},
+    {"identifier": "https://github.com/AI-4-Quantum/guga-subspace-solver", "relation": "requires", "scheme": "url"},
+    {"identifier": "https://github.com/AI-4-Quantum/openmolcas-socket-solver", "relation": "requires", "scheme": "url"}
+  ]
+}
